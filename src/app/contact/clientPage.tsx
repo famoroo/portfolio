@@ -4,11 +4,8 @@ import {
     Alert,
     Box,
     Button,
-    Container,
     Stack,
-    Paper,
     Link,
-    Typography,
 } from "@mui/material";
 
 import { useForm, FormProvider } from "react-hook-form";
@@ -25,7 +22,8 @@ import { toast } from "react-toastify";
 import DialogConfirm from "@/components/DialogConfirm";
 import TextInputField from "@/components/form/TextInputField";
 import TextareaInputField from "@/components/form/TextareaInputField";
-import PageTitle from "@/components/PageTitle";
+import PageHeader from "@/components/site/PageHeader";
+import { COCONALA_PROFILE_URL } from "@/constants/site";
 
 import { getRecaptchaEnterpriseToken } from "@/lib/recaptcha/recaptchaClient";
 
@@ -50,6 +48,7 @@ export default function ClientPageForContact({
     const baseDefaults = useMemo(() => ({
         title: "",
         name: "",
+        email: "",
         body: "",
     }), []);
 
@@ -103,126 +102,110 @@ export default function ClientPageForContact({
     };
 
     return (
-        <Container
-            maxWidth="lg"
-            sx={{
-                paddingTop: "100px",
-            }}
-            >
-            <PageTitle
-                title="CONTACT"
-                subtitle="お問い合わせ"
+        <>
+            <PageHeader
+                en="CONTACT"
+                title="お問い合わせ"
+                lead="お仕事のご依頼や、「こんなことはできる？」というご相談まで、お気軽にどうぞ。ご相談・お見積りは無料です。"
                 />
 
-            <Paper
-                variant="outlined"
-                sx={{ py: 4, m: 1 }}
-                >
-                <Container
-                    maxWidth="md"
-                    >
-                    {/* <Box sx={{ my: 2, textAlign: "center" }}>
-                        <Typography
-                            sx={{ fontWeight: "bold" }}
-                            color="text.secondary"
-                            variant="h3"
-                            >
-                            CONTACT
-                        </Typography>
-                        <Typography
-                            color="text.secondary"
-                            variant="body1"
-                            >
-                            お問い合わせ
-                        </Typography>
-                    </Box> */}
-
-                    <Stack spacing={1} sx={{ my: 2 }}>
-                        <Alert
-                            icon={false}
-                            color="warning"
-                            >
-                            <Typography
-                                sx={{ fontWeight: "bold", mb: 1 }}
-                                color="text.secondary"
-                                variant="h6"
+            <section className="bg-white">
+                <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1fr_1.6fr] md:py-20">
+                    <aside className="grid content-start gap-5">
+                        <div className="rounded-2xl bg-paper p-6">
+                            <h2 className="font-extrabold text-navy">ご相談のときに教えていただけると助かること</h2>
+                            <ul className="mt-3 grid gap-2 text-sm leading-relaxed text-ink-muted">
+                                <li>・今の業務の流れと、困っていること</li>
+                                <li>・今お使いの書類・Excel・システム（あれば）</li>
+                                <li>・ご希望の時期とご予算（決まっていれば）</li>
+                            </ul>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-muted">まとまっていなくても大丈夫です。わかる範囲でお書きください。</p>
+                        </div>
+                        <div className="rounded-2xl bg-paper p-6">
+                            <h2 className="font-extrabold text-navy">お返事について</h2>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                                原則24時間以内に、ご入力のメールアドレスへお返事します。
+                                対応時間は、平日18:00〜23:00、土曜9:00〜18:00です。
+                            </p>
+                        </div>
+                        <div className="rounded-2xl border-2 border-brand/30 p-6">
+                            <h2 className="font-extrabold text-navy">ココナラからもご依頼いただけます</h2>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                                お支払いをココナラが預かる仕組みがあるので、初めての方も安心です。
+                            </p>
+                            <a
+                                href={COCONALA_PROFILE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-3 inline-block text-sm font-bold text-brand hover:underline"
                                 >
-                                「お仕事のご依頼、技術的なご相談など、お気軽にお声がけください！」
-                            </Typography>
-                            <Typography
-                                color="text.secondary"
-                                variant="body2"
-                                sx={{ p: 1 }}
-                                >
-                                ポートフォリオをご覧いただきありがとうございます。
-                                あなたの実現したいプロジェクトについて、ぜひ詳しく聞かせてください。もちろん、「この技術について聞きたい」「ざっくばらんに話してみたい」といったご相談も大歓迎です。
-                                <span style={{ fontWeight: "bold" }}>内容を確認後、2営業日以内にご返信いたします。</span>
-                            </Typography>
-                        </Alert>
-                    </Stack>
+                                ココナラのページを見る ↗
+                            </a>
+                        </div>
+                    </aside>
 
-                    <Box sx={{ mb: 4 }}>
+                    <Box>
                         <FormProvider
                             {...methods}
                             >
                             <form onSubmit={methods.handleSubmit(handleConfirmSubmit)}>
                                 <Stack spacing={3}>
                                     <TextInputField
-                                        name="title"
-                                        label="タイトル"
+                                        name="name"
+                                        label="お名前（会社名）"
                                         />
 
                                     <TextInputField
-                                        name="name"
-                                        label="お名前"
+                                        name="email"
+                                        label="メールアドレス"
+                                        />
+
+                                    <TextInputField
+                                        name="title"
+                                        label="件名"
                                         />
 
                                     <TextareaInputField
                                         name="body"
-                                        label="内容"
+                                        label="ご相談内容"
                                         />
 
-                                    <Box
-                                        sx={{
-                                            display: "flex",
-                                            justifyContent: "space-between",
-                                            mt: 4,
-                                        }}
-                                        >
+                                    <Box sx={{ mt: 2 }}>
                                         <Button
                                             type="submit"
                                             variant="contained"
-                                            className={`g-recaptcha bg-gradient-to-br from-${color}-dark via-${color}-main to-${color}-light`}
+                                            className="g-recaptcha"
                                             fullWidth
                                             size="large"
-                                            // disabled={true}
-                                            // disabled={methods.formState.isSubmitting}
                                             sx={{
                                                 fontWeight: "bold",
-                                                fontSize: "1.4em",
+                                                fontSize: "1.15em",
                                                 py: 2,
                                                 borderRadius: "40px",
                                                 color: "white",
-                                                background: "linear-gradient(90deg, #5a66d3 0%, #de4758 50%, #f4d934 100%) 100% top",
+                                                backgroundColor: "#12A37F",
+                                                boxShadow: "0 8px 20px rgba(18,163,127,.3)",
+                                                "&:hover": { backgroundColor: "#0E8667" },
                                             }}
                                             loading={pending}
                                             loadingPosition="start"
                                             >
-                                            送信する
+                                            確認して送信する
                                         </Button>
                                     </Box>
 
                                     <Alert icon={false} severity="info">
-                                        このサイトは reCAPTCHA Enterprise によって保護されており、Google の 
-                                        <Link href="https://policies.google.com/privacy" target="_blank">プライバシーポリシー</Link> と 
+                                        このサイトは reCAPTCHA Enterprise によって保護されており、Google の
+                                        <Link href="https://policies.google.com/privacy" target="_blank">プライバシーポリシー</Link> と
                                         <Link href="https://policies.google.com/terms" target="_blank">利用規約</Link> が適用されます。
+                                        ご入力いただいた情報は、お問い合わせへのお返事にのみ使います。
                                     </Alert>
                                 </Stack>
                             </form>
                         </FormProvider>
                     </Box>
-                </Container>
-            </Paper>
+                </div>
+            </section>
 
             <DialogConfirm
                 isOpen={confirmOpen}
@@ -232,6 +215,6 @@ export default function ClientPageForContact({
                 okText={`送信する`}
                 color={color}
                 />
-        </Container>
+        </>
     );
 }

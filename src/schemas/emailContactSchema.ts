@@ -4,9 +4,10 @@ import { z } from "zod";
  * 共通ベース
  * ========================= */
 const baseSchema = z.object({
-    title: z.string().min(1, "タイトルは必須です"),
-    name: z.string().min(1, "お名前は必須です"),
-    body: z.string().min(1, "内容は必須です"),
+    title: z.string().min(1, "件名を入力してください"),
+    name: z.string().min(1, "お名前を入力してください"),
+    email: z.email("メールアドレスの形式が正しくありません"),
+    body: z.string().min(1, "ご相談内容を入力してください"),
     recaptchaToken: z.string().optional(),
 });
 

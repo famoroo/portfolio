@@ -1,7 +1,6 @@
-import ClientPageForSkills from "./clientPage";
+import { permanentRedirect } from "next/navigation";
 
-export default async function PageForSkills() {
-    return (
-        <ClientPageForSkills />
-    );
+// 使っている技術はプロフィールページにまとめました
+export default function SkillsPage() {
+    permanentRedirect("/profile#skills");
 }

@@ -9,28 +9,40 @@ type NotifyMailContactParams = {
     id: string;
     title: string;
     name: string;
+    email?: string | null;
     body: string;
+}
+
+// フォームの入力をそのままHTMLに埋め込まないよう、記号を置き換える
+function escapeHtml(value: string) {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 }
 export async function notifyMailContact(params: NotifyMailContactParams) {
     try {
-        const { title, name, body } = params
+        const { title, name, email, body } = params
         const html = `
         <div>
-            <p>${title}</p>
-            <p>${name}</p>
-            <p>${body}</p>
+            <p><strong>件名：</strong>${escapeHtml(title)}</p>
+            <p><strong>お名前：</strong>${escapeHtml(name)}</p>
+            <p><strong>メールアドレス：</strong>${escapeHtml(email ?? "")}</p>
+            <p><strong>内容：</strong></p>
+            <p style="white-space: pre-wrap;">${escapeHtml(body)}</p>
             <hr />
-            <p>詳細は、以下よりご確認ください。</p>
-
-            <p style={{ fontSize: "0.9em", color: "#666" }}>
-                このメールはシステムから自動送信されています。
+            <p style="font-size: 0.9em; color: #666;">
+                このメールはシステムから自動送信されています。返信すると、お問い合わせいただいた方に届きます。
             </p>
         </div>`
 
         const data = await resend.emails.send({
-            from: "Famoroo Portfolio <no-reply@famoroo.com>",
+            from: "一人情シス サイト <no-reply@famoroo.com>",
             to: process.env.TO_EMAIL!,
-            subject: `ポートフォリオからお問い合わせがありました: ${format(new Date(), 'yyyy年MM月dd日 HH:mm', { locale: ja })}`,
+            ...(email ? { replyTo: email } : {}),
+            subject: `サイトからお問い合わせがありました: ${format(new Date(), 'yyyy年MM月dd日 HH:mm', { locale: ja })}`,
             html: html,
         });
 
