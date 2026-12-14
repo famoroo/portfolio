@@ -5,19 +5,6 @@ const nextConfig: NextConfig = {
     experimental: {
         optimizeCss: true, // Tailwind v4 と相性良い
     },
-	// for instagram
-	images: {
-        remotePatterns: [
-            {
-                protocol: "https",
-                hostname: "*.cdninstagram.com",
-            },
-            {
-                protocol: "https",
-                hostname: "*.fbcdn.net",
-            },
-        ],
-    },
 };
 
 export default nextConfig;
