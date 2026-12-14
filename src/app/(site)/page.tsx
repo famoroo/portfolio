@@ -195,6 +195,7 @@ export default function Home() {
                                     </div>
                                     <div className="p-6">
                                         <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold text-white">業務システム</span>
+                                        {w.demoUrl && <span className="ml-2 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">デモあり</span>}
                                         <h3 className="mt-3 text-lg font-extrabold text-navy">{w.title}</h3>
                                         <p className="mt-2 text-sm leading-relaxed text-ink-muted">{w.summary}</p>
                                         <p className="mt-4 text-sm font-bold text-brand">詳しく見る →</p>

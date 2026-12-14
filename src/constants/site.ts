@@ -144,6 +144,7 @@ export type SystemWork = {
     made: string[];
     effect?: string;
     tech: string;
+    demoUrl?: string;
 };
 
 export const systemWorks: SystemWork[] = [
@@ -160,6 +161,7 @@ export const systemWorks: SystemWork[] = [
         ],
         effect: "どこにいてもその場で申請・承認できるようになりました。申請・稟議の書類と会議資料の電子化をあわせて、紙を年間およそ36,000枚減らしました。",
         tech: "Laravel / Vue.js / MySQL",
+        demoUrl: "/demo/approval",
     },
     {
         id: "contract",
@@ -174,6 +176,7 @@ export const systemWorks: SystemWork[] = [
             "既存データのCSV取り込み",
         ],
         tech: "Laravel / React / TypeScript / MariaDB",
+        demoUrl: "/demo/contract",
     },
     {
         id: "hr",
@@ -188,6 +191,7 @@ export const systemWorks: SystemWork[] = [
             "書類の提出履歴の記録",
         ],
         tech: "Laravel / React / TypeScript / MariaDB",
+        demoUrl: "/demo/onboarding",
     },
     {
         id: "inquiry",
@@ -201,6 +205,7 @@ export const systemWorks: SystemWork[] = [
             "案件の検索・絞り込みと集計",
         ],
         tech: "Next.js / TypeScript / Supabase",
+        demoUrl: "/demo/inquiry",
     },
     {
         id: "monitor",
@@ -215,6 +220,7 @@ export const systemWorks: SystemWork[] = [
             "権限に応じた入力・閲覧の切り分け",
         ],
         tech: "Laravel / React / MySQL",
+        demoUrl: "/demo/monitor",
     },
     {
         id: "pl-report",
@@ -229,6 +235,7 @@ export const systemWorks: SystemWork[] = [
             "ダブルクリックで使える画面付きのツール",
         ],
         tech: "Python（pandas / openpyxl）",
+        demoUrl: "/demo/report",
     },
     {
         id: "shipment-report",
@@ -242,6 +249,7 @@ export const systemWorks: SystemWork[] = [
             "期間を選んでボタンを押すだけで作れる画面付きのツール",
         ],
         tech: "Python（pandas / openpyxl）",
+        demoUrl: "/demo/report",
     },
 ];
 

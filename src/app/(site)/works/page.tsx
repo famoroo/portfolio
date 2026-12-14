@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 import PageHeader from "@/components/site/PageHeader";
 import SectionHeading from "@/components/site/SectionHeading";
@@ -39,6 +40,13 @@ export default function WorksPage() {
                         title="業務システム・自動化ツール"
                         lead="どれも、今も社内で使われているシステムです。ご予算や今お使いの環境に合わせて、ほかの構成でもお作りできます。"
                         />
+                    <Reveal className="mb-14 flex flex-col items-start justify-between gap-4 rounded-2xl bg-brand-light px-6 py-5 sm:flex-row sm:items-center">
+                        <p className="text-sm leading-relaxed text-navy">
+                            <b className="text-base">すべての事例に、実際に触れるデモがあります。</b>
+                            <span className="block text-ink-muted">ログイン不要・架空のデータで、ボタンを押したときの動きまで試せます。</span>
+                        </p>
+                        <Link href="/demo" target="_blank" className="flex-none rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark">デモ一覧を見る ↗</Link>
+                    </Reveal>
                     <div className="grid gap-16">
                         {systemWorks.map((w, i) => (
                             <article
@@ -86,6 +94,16 @@ export default function WorksPage() {
                                         )}
                                     </dl>
                                     <p className="mt-5 text-xs font-bold text-ink-soft">使用技術：{w.tech}</p>
+                                    {w.demoUrl && (
+                                        <Link
+                                            href={w.demoUrl}
+                                            target="_blank"
+                                            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark"
+                                            >
+                                            <span className="rounded bg-white/20 px-1.5 py-0.5 text-[11px]">DEMO</span>
+                                            実際に触ってみる ↗
+                                        </Link>
+                                    )}
                                 </Reveal>
                             </article>
                         ))}
