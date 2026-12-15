@@ -21,6 +21,14 @@ export const metadata: Metadata = {
 		template: "%s｜一人情シス",
 	},
 	description: "紙・Excelの業務をWebシステムに。業務システム開発、CSV・Excel集計の自動化、既存システムの改修、業種に合わせたホームページ制作を承ります。社内SE歴14年・業務システム20本以上。",
+	openGraph: {
+		siteName: "一人情シス",
+		locale: "ja_JP",
+		type: "website",
+	},
+	twitter: {
+		card: "summary_large_image",
+	},
 };
 
 export default function RootLayout({
